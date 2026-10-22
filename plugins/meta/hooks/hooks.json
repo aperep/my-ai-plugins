@@ -1,17 +1,7 @@
 {
-  "description": "Guide and inventory project docs, and harvest reusable marketplace suggestions.",
+  "description": "Guide and inventory project documentation.",
   "hooks": {
     "SessionStart": [
-      {
-        "matcher": "startup|resume",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "python3 \"$PLUGIN_ROOT/scripts/auto-evolve-context.py\"",
-            "additionalContextLimit": 500
-          }
-        ]
-      },
       {
         "matcher": "startup|resume|clear|compact",
         "hooks": [

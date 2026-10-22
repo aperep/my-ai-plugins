@@ -14,7 +14,7 @@
 | phrasing | should load |
 |---|---|
 | "write a new Codex skill" | `skill-creator` |
-| "edit this plugin's SKILL.md" | `editing-this-marketplace` |
+| "edit this plugin's SKILL.md" | the repository's skill-authoring workflow |
 | "validate the Markdown fixtures used by this test" | ordinary development workflow |
 | "summarize this supplied Markdown file" | no repository-doc skill |
 | "fix a typo in README.md" | ordinary editing |

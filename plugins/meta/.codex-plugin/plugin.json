@@ -1,25 +1,25 @@
 {
   "name": "meta",
-  "version": "0.5.3",
-  "description": "Project documentation, repository maintenance, skill quality, and marketplace editing.",
+  "version": "0.6.0",
+  "description": "Project documentation, repository maintenance, and plugin feedback tests.",
   "author": {
     "name": "Alexander Perepechko",
     "url": "https://github.com/aperep"
   },
   "repository": "https://github.com/aperep/my-ai-plugins",
-  "keywords": ["skills", "plugins", "marketplace", "quality"],
+  "keywords": ["documentation", "maintenance", "plugins", "feedback"],
   "skills": "./skills/",
   "interface": {
     "displayName": "Meta",
-    "shortDescription": "Structure docs, run maintenance, and test skills",
-    "longDescription": "Project-doc trees, repository maintenance, suggestion harvesting, quality gates, trust checks, and marketplace editing.",
+    "shortDescription": "Structure docs, run maintenance, and capture plugin feedback",
+    "longDescription": "Project documentation trees, repository maintenance, and user corrections captured as tests for plugin owners.",
     "developerName": "Alexander Perepechko",
     "category": "Developer Tools",
     "capabilities": ["Read", "Write"],
     "defaultPrompt": [
       "Check or migrate this repository's documentation tree.",
       "Run this repository's documented maintenance checks.",
-      "Evaluate and update a skill in this marketplace."
+      "Turn this plugin correction into a test for its owner."
     ]
   }
 }

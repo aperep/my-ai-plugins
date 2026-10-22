@@ -153,23 +153,20 @@ Typst-каркас содержит все обозначения из LaTeX, р
 
 Ведение агентской документации и плановое обслуживание любого репозитория,
 в том числе хранилищ `knowledge`; отслеживание изменений в проверенных человеком
-инструкциях. Также — разработка и проверка навыков и плагинов.
+инструкциях. Обратная связь владельцу плагина в виде теста по пользовательской
+корректировке.
 
 | Навык | Когда использовать | Что делает |
 |---|---|---|
 | [`doc-map`](plugins/meta/skills/doc-map/SKILL.md) | При создании или перестройке документации для агента в любом репозитории | Строит и проверяет карту от `AGENTS.md`: поля `parent`, ссылки и размещение документов; отделяет документацию от содержимого репозитория |
-| [`skill-quality`](plugins/meta/skills/skill-quality/SKILL.md) | При создании или изменении навыка, а также проверке его срабатываний | Сопоставляет инструкцию с исходной проблемой и проверяет задачи, где навык должен и не должен включаться |
 | [`maintenance`](plugins/meta/skills/maintenance/SKILL.md) | Когда запускаете плановое обслуживание репозитория или проверяете изменения после человеческой ревизии | Выполняет локальный регламент, разбирает inbox, ведёт roadmap и сообщает об изменениях в файлах с review guard, не меняя отметки проверки |
-| [`editing-this-marketplace`](plugins/meta/skills/editing-this-marketplace/SKILL.md) | Когда меняете плагины этого marketplace или проверяете их установку | Согласует manifests и версии, проверяет структуру и переустанавливает плагин из локального источника |
-| [`trusting-foreign-skills`](plugins/meta/skills/trusting-foreign-skills/SKILL.md) | Перед установкой или обновлением чужого навыка или плагина | Проверяет происхождение и содержимое пакета, включая скрипты, hooks и внешние подключения |
-| [`evolving-plugins`](plugins/meta/skills/evolving-plugins/SKILL.md) | Когда работа над marketplace выявила подтверждённое улучшение его навыков | Записывает урок сессии и готовит минимальный черновик изменения навыка |
+| [`feedback`](plugins/meta/skills/feedback/SKILL.md) | Когда пользователь корректирует результат работы навыка плагина или просит подготовить обратную связь | С согласия пользователя оформляет тест для владельца: через PR или текст для копирования; называет тест red test только после подтверждённого падения |
 
 Встроено: Python-проверка карты документов и eval-файлы. Правила `AGENTS.md` и
 `guard=human-revised` в `.gitattributes` задают границу человеческой проверки:
 это учёт ревизий, а не запрет на редактирование и не hook.
-Два Python session-start hook: один напоминает об улучшении плагинов
-только внутри marketplace; второй добавляет правила карты и ограниченный
-индекс документации текущего репозитория.
+Один Python session-start hook добавляет правила карты и ограниченный индекс
+документации текущего репозитория.
 Для скриптов нужен Python 3. Codex запускает hooks только после того, как
 пользователь проверит их определения и разрешит выполнение.
 
@@ -323,23 +320,19 @@ background process.
 
 Maintaining agent-facing documentation and running maintenance in any
 repository, including `knowledge` stores; tracking changes to human-reviewed
-instructions. Also developing and checking skills and plugins.
+instructions. Plugin feedback captured as a test from a user correction.
 
 | Skill | When to use it | What it does |
 |---|---|---|
 | [`doc-map`](plugins/meta/skills/doc-map/SKILL.md) | When creating or reorganising agent-facing documentation in any repository | Builds and checks the map rooted at `AGENTS.md`: `parent` fields, links, and document placement; separates documentation from repository content |
-| [`skill-quality`](plugins/meta/skills/skill-quality/SKILL.md) | When creating or changing a skill or evaluating its triggers | Checks the instruction against a baseline problem and tests tasks that should and should not load it |
 | [`maintenance`](plugins/meta/skills/maintenance/SKILL.md) | When running routine repository maintenance or checking changes since human review | Follows the local checklist, processes the inbox, maintains the roadmap, and reports changes to review-guarded files without changing review stamps |
-| [`editing-this-marketplace`](plugins/meta/skills/editing-this-marketplace/SKILL.md) | When changing this marketplace's plugins or testing their installation | Synchronises manifests and versions, validates the structure, and reinstalls the plugin from the local source |
-| [`trusting-foreign-skills`](plugins/meta/skills/trusting-foreign-skills/SKILL.md) | Before installing or updating a third-party skill or plugin | Reviews the package's provenance and payload, including scripts, hooks, and external connections |
-| [`evolving-plugins`](plugins/meta/skills/evolving-plugins/SKILL.md) | When marketplace work produces a validated improvement to its skills | Records the session lesson and drafts the smallest skill change for review |
+| [`feedback`](plugins/meta/skills/feedback/SKILL.md) | When a user corrects work performed with a plugin skill or requests plugin feedback | With consent, prepares a test for the owner through a PR or copyable text; calls it a red test only after observing failure |
 
 Bundled mechanisms: a Python documentation-map checker and evaluation files.
 Rules in `AGENTS.md` and `guard=human-revised` in `.gitattributes` define the
 human-review boundary: revision tracking, not an editing lock or a hook.
-Two Python session-start hooks: one prompts plugin improvements only
-inside a marketplace; the other adds map conventions and a bounded index of
-the current repository's documentation.
+One Python session-start hook adds map conventions and a bounded index of the
+current repository's documentation.
 The scripts require Python 3. Codex runs hooks only after the user reviews
 and trusts their definitions.
 
@@ -388,13 +381,17 @@ installation in other clients is client-specific. See
 
 ## Development / Разработка
 
+Внутренние навыки разработки лежат в `.agents/skills/` и подключаются через
+[`AGENTS.md`](AGENTS.md); пользователям плагинов они не поставляются.
 Структура marketplace и порядок проверок описаны в
-[`editing-this-marketplace`](plugins/meta/skills/editing-this-marketplace/SKILL.md).
+[`editing-this-marketplace`](.agents/skills/editing-this-marketplace/SKILL.md).
 При изменении плагина проверяйте оба манифеста, изменённые навыки и локальную
 установку в Codex.
 
+Internal development skills live in `.agents/skills/` and are routed through
+[`AGENTS.md`](AGENTS.md); they are not distributed with the plugins.
 Marketplace layout and validation rules are documented in
-[`editing-this-marketplace`](plugins/meta/skills/editing-this-marketplace/SKILL.md).
+[`editing-this-marketplace`](.agents/skills/editing-this-marketplace/SKILL.md).
 When changing a plugin, validate both manifests, the changed skills, and a
 local Codex installation.
 

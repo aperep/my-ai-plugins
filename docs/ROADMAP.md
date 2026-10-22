@@ -115,6 +115,12 @@ Done when both minimal variants compile and an existing project is preserved.
 
 ## Validation debt
 
+### `meta`
+
+- `feedback`: run fresh-context routing and the behavioral cases under its
+  `evals/` directory. The baseline is an instruction audit; no measured
+  model-behavior improvement is claimed.
+
 ### `knowledge`
 
 - `find`: run fresh-context routing and a positive retrieval case with

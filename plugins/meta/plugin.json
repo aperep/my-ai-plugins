@@ -1,12 +1,12 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "meta",
-  "version": "0.5.3",
-  "description": "Project documentation, repository maintenance, skill quality, and marketplace editing.",
+  "version": "0.6.0",
+  "description": "Project documentation, repository maintenance, and plugin feedback tests.",
   "author": {
     "name": "Alexander Perepechko",
     "url": "https://github.com/aperep"
   },
   "repository": "https://github.com/aperep/my-ai-plugins",
-  "keywords": ["skills", "plugins", "marketplace", "quality"]
+  "keywords": ["documentation", "maintenance", "plugins", "feedback"]
 }

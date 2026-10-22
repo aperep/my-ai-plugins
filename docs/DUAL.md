@@ -18,6 +18,12 @@ Keep client-specific commands and cache paths out of shared skills. Prefer
 capability wording such as “run a command” or “search the web,” and resolve
 bundled files relative to `SKILL.md`.
 
+Marketplace-only workflows live under `.agents/skills/` and are routed through
+the repository's `AGENTS.md`. They are outside every plugin package. The public
+`meta:feedback` skill prepares tests for plugin owners without depending on
+these internal workflows. Marketplace lesson harvesting is an `AGENTS.md`
+rule, not a distributed skill or hook.
+
 ## Status
 
 | plugin | Codex | Agent Plugins 1.0 | note |

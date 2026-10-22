@@ -4,6 +4,16 @@ parent: docs/ROADMAP.md
 
 # Change log
 
+## 2026-10-23
+
+- Moved marketplace editing, skill quality, and foreign-skill trust workflows
+  into repository-local `.agents/skills/`, routed through `AGENTS.md`.
+- Replaced the distributed `evolving-plugins` skill and its session hook with
+  an internal lesson-harvesting rule. Removed its obsolete review-guard entry.
+- Added public `meta:feedback` to capture consented user corrections as tests
+  for plugin owners, delivered through a test-only PR or copyable text. A test
+  is called a red test only after execution confirms failure.
+
 ## 2026-10-16
 
 - Completed the Typst article scaffold with all 89 LaTeX notation macros,
