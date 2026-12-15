@@ -100,15 +100,17 @@ def repository_docs(root: Path) -> list[Path]:
                 "-C",
                 str(root),
                 "ls-files",
+                "-z",
                 "--cached",
                 "--others",
                 "--exclude-standard",
             ],
-            text=True,
             capture_output=True,
             check=True,
         )
-        relatives = [Path(line) for line in result.stdout.splitlines()]
+        relatives = [
+            Path(os.fsdecode(path)) for path in result.stdout.split(b"\0") if path
+        ]
     except (OSError, subprocess.CalledProcessError):
         relatives = [path.relative_to(root) for path in root.rglob("*")]
     root = root.resolve()

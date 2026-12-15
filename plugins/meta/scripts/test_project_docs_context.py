@@ -169,6 +169,19 @@ class RepositoryDocsTreeTests(unittest.TestCase):
 
         self.assertEqual(docs_context.check_docs_tree(self.root), [])
 
+    def test_check_reports_missing_parent_for_cyrillic_path(self):
+        subprocess.run(
+            ["git", "-C", str(self.root), "config", "core.quotePath", "true"],
+            check=True,
+        )
+        self.write("AGENTS.md", "# Repository guide\n\n- [Plan](docs/План.md)\n")
+        self.write("docs/План.md", "---\nparent: docs/missing.md\n---\n# План\n")
+
+        self.assertEqual(
+            docs_context.check_docs_tree(self.root),
+            ["docs/План.md: parent docs/missing.md does not exist"],
+        )
+
     def test_check_reports_missing_parent_reference_and_cycle(self):
         self.write("AGENTS.md", "# Repository guide\n")
         self.write("docs/A.md", "---\nparent: docs/B.md\n---\n[A](A.md)\n")
