@@ -8,12 +8,17 @@ Reusable operations for knowledge in vaults, Git repositories, clouds, and
 private stores. Paths, schemas, and lifecycles stay in the consuming storage.
 
 - [find](skills/find/SKILL.md): source-mapped retrieval with explicit coverage.
-- [knowledge-rule](skills/knowledge-rule/SKILL.md): placement and capture.
+- [knowledge-rule](skills/knowledge-rule/SKILL.md): placement, capture, and sharing without relocation.
 - [move](skills/move/SKILL.md): safe relocation and source retirement.
-- [cross-boundary](skills/cross-boundary/SKILL.md): audience-aware transfers.
 - [process-inbox](skills/process-inbox/SKILL.md): classify and process inbox series.
 - [audit-knowledge](skills/audit-knowledge/SKILL.md): findings and proposed diffs.
 - [agent-charter](skills/agent-charter/SKILL.md): repository blueprints for attached agents and reconciliation with runtime Markdown.
+
+[Storage boundaries](skills/knowledge-rule/references/storage-boundaries.md)
+is shared guidance, not a separately routed skill. For a link, copy, or
+excerpt, use `knowledge-rule`; for relocation, use `move`; for inbox triage,
+use `process-inbox`. `agent-charter` stays with the knowledge storage
+whose attached agent it describes.
 
 Use with `meta` for documentation conventions and repository maintenance.
 If no `meta:*` skill is available, warn once and use the available local

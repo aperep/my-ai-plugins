@@ -6,6 +6,10 @@ parent: docs/ROADMAP.md
 
 ## 2026-12-16
 
+- Reduced `knowledge` to six routed skills in 0.6.0. Shared storage-boundary
+  guidance replaced the standalone transfer skill. `find` and the
+  knowledge-storage-specific `agent-charter` remain in `knowledge`.
+
 - Retired the Aristotle integration in `research` 0.6.1 because the service
   is no longer available to the maintainer. Kept local Lean formalization,
   exact-type checks, and axiom evidence.

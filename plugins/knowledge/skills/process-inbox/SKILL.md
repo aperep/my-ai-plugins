@@ -18,8 +18,9 @@ Process one section at a time. For each item, find an existing canonical object
 before creating another. Update an existing paragraph or extract an independent
 object as appropriate; carry its provenance and relevant context. Use
 [move](../move/SKILL.md) when processing relocates knowledge and retires its
-inbox source; it adds [cross-boundary](../cross-boundary/SKILL.md) when material
-belongs elsewhere.
+inbox source. Before transferring any material across stores or audiences,
+follow the [storage boundaries guide](../knowledge-rule/references/storage-boundaries.md),
+including for a link or excerpt that does not retire the source.
 
 A section is not a unit of deletion: retire an item only through `move` after
 verifying every destination, including when one item produces several objects.

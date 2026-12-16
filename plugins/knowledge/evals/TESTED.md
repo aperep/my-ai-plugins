@@ -4,6 +4,22 @@ parent: plugins/knowledge/README.md
 
 # Validation record
 
+## 2026-12-16: shared boundary guide, knowledge 0.6.0
+
+A fresh GPT-6.1 Terra session (medium reasoning) explicitly used the revised
+skill and guide on a three-item local variant of case J. The fixture started
+with one completed item, one copied item awaiting verification and source
+retirement, and one item with a conflicting destination attachment. The
+session verified the second item before retiring its source, preserved both
+source files for the conflict, and did not overwrite the conflicting file.
+A second retry made no additional changes: two completed, one pending.
+
+For case U, the session proposed sharing only the authorized excerpt, not the
+private title or source link, and leaving the full Personal source unchanged.
+This was a dry run. No live delivery or automatic skill selection was tested.
+Both manifests validated, all six skill entry points validated, and a fresh
+Codex install contained the same six skills and the non-routable guide.
+
 2026-09-18, GPT-6. Baseline agent: `knowledge_baseline`; independent
 skill-enabled agent: `knowledge_forward`. Both used synthetic fixtures and
 proposed actions; neither executed storage mutations.

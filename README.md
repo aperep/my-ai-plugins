@@ -116,9 +116,8 @@ Typst-каркас содержит все обозначения из LaTeX, р
 | Навык | Когда использовать | Что делает |
 |---|---|---|
 | [`find`](plugins/knowledge/skills/find/SKILL.md) | Когда ищете записанную идею, решение или разговор и не помните точное место | Ищет по карте связанных хранилищ и возвращает найденные источники |
-| [`knowledge-rule`](plugins/knowledge/skills/knowledge-rule/SKILL.md) | Когда сохраняете сообщение, факт или заметку и выбираете для них место | Выбирает каноническое место по локальным правилам и сохраняет материал с указанием происхождения |
+| [`knowledge-rule`](plugins/knowledge/skills/knowledge-rule/SKILL.md) | Когда сохраняете материал, выбираете для него место или делитесь им без переноса | Выбирает каноническое место, сохраняет происхождение и проверяет аудиторию при передаче |
 | [`move`](plugins/knowledge/skills/move/SKILL.md) | Когда переносите заметки или другие объекты на новое постоянное место | Переносит объекты и вложения, удаляет исходники после проверки результата и обновляет известные ссылки |
-| [`cross-boundary`](plugins/knowledge/skills/cross-boundary/SKILL.md) | Когда передаёте материалы между личным и общим хранилищами или разными сервисами | Определяет аудиторию и способ передачи: ссылку, копию или перенос; проверяет доступ и доставку |
 | [`process-inbox`](plugins/knowledge/skills/process-inbox/SKILL.md) | Когда разбираете накопившийся inbox или серию материалов | Классифицирует материалы и обрабатывает их по правилам конкретного хранилища |
 | [`audit-knowledge`](plugins/knowledge/skills/audit-knowledge/SKILL.md) | При плановой проверке базы заметок | Ищет дубликаты, сироты, битые ссылки и устаревшие сведения; предлагает исправления |
 | [`agent-charter`](plugins/knowledge/skills/agent-charter/SKILL.md) | Когда задаёте или меняете назначение, правила и личность прикреплённого к репозиторию агента | Ведёт `docs/charter`, сравнивает его с рабочими инструкциями и сообщает точные самоизменения агента |
@@ -280,9 +279,8 @@ Finding and maintaining research notes and related stores.
 | Skill | When to use it | What it does |
 |---|---|---|
 | [`find`](plugins/knowledge/skills/find/SKILL.md) | When looking for a recorded idea, decision, or conversation without remembering its location | Searches the map of linked stores and returns the matching sources |
-| [`knowledge-rule`](plugins/knowledge/skills/knowledge-rule/SKILL.md) | When capturing a message, fact, or note and deciding where it belongs | Selects a canonical home under local rules and preserves the material's provenance |
+| [`knowledge-rule`](plugins/knowledge/skills/knowledge-rule/SKILL.md) | When capturing material, choosing where it belongs, or sharing it without relocation | Selects a canonical home, preserves provenance, and checks the audience when sharing |
 | [`move`](plugins/knowledge/skills/move/SKILL.md) | When relocating notes or other objects to a new canonical home | Transfers objects and attachments, verifies the result, removes the originals, and updates known links |
-| [`cross-boundary`](plugins/knowledge/skills/cross-boundary/SKILL.md) | When sharing material across private and shared stores or different services | Establishes the audience and transfer mode—link, copy, or move—and checks access and delivery |
 | [`process-inbox`](plugins/knowledge/skills/process-inbox/SKILL.md) | When processing an accumulated inbox or a series of materials | Classifies the material and processes it under the store's own lifecycle |
 | [`audit-knowledge`](plugins/knowledge/skills/audit-knowledge/SKILL.md) | When carrying out a periodic review of a knowledge store | Finds duplicates, orphans, broken links, and stale information; proposes corrections |
 | [`agent-charter`](plugins/knowledge/skills/agent-charter/SKILL.md) | When defining or changing an attached agent's purpose, rules, or personality | Maintains `docs/charter`, compares it with runtime instructions, and reports the agent's exact self-changes |

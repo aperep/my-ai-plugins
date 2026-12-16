@@ -1,6 +1,6 @@
 ---
 name: knowledge-rule
-description: Choose a canonical home and capture messages, paragraphs, or notes in a knowledge storage using its local rules. Use for filing knowledge or deciding where it belongs, not ordinary Markdown formatting or repository documentation edits.
+description: Choose a canonical home and capture or file messages, paragraphs, or notes using local storage rules. Also use to link, share, or copy recorded material across stores or audiences without moving its canonical home. Not for relocations, searches, inbox processing, or ordinary repository documentation edits.
 ---
 
 # Knowledge rules and capture
@@ -39,5 +39,11 @@ unless the user requests processing or names an existing destination paragraph.
 Distinguish dated source artifacts, which survive processing, from temporary
 raw inbox material. Preserve meaning and provenance when extracting a paragraph.
 
-For crossing storage boundaries, read [cross-boundary](../cross-boundary/SKILL.md).
-For later processing, use [process-inbox](../process-inbox/SKILL.md).
+## Link, share, or copy
+
+When capture, linking, sharing, or copying crosses a store or audience, follow
+the [storage boundaries guide](references/storage-boundaries.md) before writing
+or sending. A link or copy leaves the canonical source in place.
+
+For a change of canonical home, use [move](../move/SKILL.md). For later inbox
+processing, use [process-inbox](../process-inbox/SKILL.md).

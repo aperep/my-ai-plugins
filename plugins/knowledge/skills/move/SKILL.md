@@ -9,7 +9,7 @@ Read [knowledge-rule](../knowledge-rule/SKILL.md) and the source and destination
 rules. Resolve the exact objects, destinations, attachments, and references in
 scope. Confirm that the requested operation and local policy permit source
 removal. If the move crosses a storage or audience boundary, also read
-[cross-boundary](../cross-boundary/SKILL.md).
+the [storage boundaries guide](../knowledge-rule/references/storage-boundaries.md).
 
 Use a native atomic, no-clobber move only when the storage system guarantees it
 for the resolved source and destination; a command named `move` may still copy
