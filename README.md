@@ -147,10 +147,14 @@ Typst-каркас содержит все обозначения из LaTeX, р
 
 ### `meta`
 
-Ведение агентской документации и плановое обслуживание любого репозитория,
-в том числе хранилищ `knowledge`; отслеживание изменений в проверенных человеком
-инструкциях. Обратная связь владельцу плагина в виде теста по пользовательской
-корректировке.
+`meta` задаёт общие принципы работы агента в любом репозитории и
+метапринципы: как вести, обновлять и проверять собственные инструкции агента.
+
+На практике это навигация по агентской документации, обслуживание по местному
+регламенту, отслеживание изменений в проверенных человеком инструкциях и
+обратная связь владельцу плагина в виде теста. `meta` применим в том числе к
+хранилищам `knowledge`, но не подменяет их предметные правила и не вводит
+единую структуру для всех репозиториев.
 
 | Навык | Когда использовать | Что делает |
 |---|---|---|
@@ -311,9 +315,15 @@ background process.
 
 ### `meta`
 
-Maintaining agent-facing documentation and running maintenance in any
-repository, including `knowledge` stores; tracking changes to human-reviewed
-instructions. Plugin feedback captured as a test from a user correction.
+`meta` defines general principles for how an agent works in any repository
+and meta-principles for how it maintains, updates, and checks its own
+instructions.
+
+In practice, this means navigating agent-facing documentation, following local
+maintenance procedures, tracking changes to human-reviewed instructions, and
+turning plugin feedback into tests for its owner. `meta` also applies to
+`knowledge` stores, but it does not replace their domain rules or impose a single
+structure on all repositories.
 
 | Skill | When to use it | What it does |
 |---|---|---|
