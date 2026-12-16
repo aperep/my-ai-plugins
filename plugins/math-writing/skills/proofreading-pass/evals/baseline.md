@@ -15,3 +15,11 @@ proofreading pass.
 The revision passes when voice choices and notation suspicions are suggestions
 only, every entry has an independent status and category, and the log opens
 with the count and line numbers of major issues.
+
+## Build regression
+
+The published build step forced `latexmk -pdf` on the diff and did not compile
+the corrected source. A XeLaTeX source using `fontspec` preserves that preamble
+in its diff, so the old command rejects a valid document. Run
+`bash check-xelatex.sh` from this directory to reproduce the failure and check
+that all three fixture outputs build with XeLaTeX.

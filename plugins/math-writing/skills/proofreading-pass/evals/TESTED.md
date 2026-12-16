@@ -12,3 +12,7 @@ workaround.
 
 The behavioral cases in `triggers.md` still need a fresh-context test. No model
 behavior is claimed here; the Stasenko pass records the baseline failure.
+
+On 2026-12-16, `bash check-xelatex.sh` reproduced the expected pdfLaTeX failure
+on a `fontspec` diff and produced all three PDFs with XeLaTeX. The fixture
+isolates the build recipe; it does not exercise skill routing or AI copyediting.

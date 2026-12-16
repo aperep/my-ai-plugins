@@ -34,8 +34,16 @@ These files, not a chat list, are the deliverable.
    fixes to `foo-corrected.tex`; leave every suggested change out of it.
 3. Write `foo-changes.tex`; all line numbers refer to the original source.
 4. Generate `foo-diff.tex` with `latexdiff`.
-5. Ensure `output/` is gitignored, then compile both auxiliary files there:
-   `latexmk -pdf -outdir=output <file>`.
+5. Ensure `output/` is gitignored and verify that **all three** files build.
+   Build `foo-corrected.tex` and `foo-diff.tex` from the project's normal
+   working directory with its existing engine and build settings. Adapt the
+   build target to each new file; do not rebuild `foo.tex` by mistake. If there
+   is no project build command, use `latexmk -outdir=output` with the engine
+   indicated by the project or source (`-xelatex`, `-lualatex`, or `-pdf` for
+   pdfLaTeX). Build the standalone `foo-changes.tex` with an engine that
+   supports its packages, macros and text.
+   Keep build outputs separate and check for a newly produced PDF for each
+   file. Report any file that could not be verified and why.
 
 ## Status and category
 
