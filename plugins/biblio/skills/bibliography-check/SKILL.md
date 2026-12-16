@@ -104,6 +104,12 @@ If the script returns `MISS`/`error` for every entry, you are in Mode A — swit
 
 ### Output
 
+The helper reports `PARTIAL` when it finds a candidate but cannot verify all fields.
+A MathNet search result is a link to inspect, not verified record metadata. The
+helper compares author first initials, surnames, and order only when the author
+lists are unambiguous. Check the explicitly unverified fields manually before
+marking an entry confirmed.
+
 Whichever mode is used, write the final report as a Markdown table in the assistant message. Columns: `key | parsed (vol/year/pp/DOI) | source | status | discrepancies | suggested fix`. For `MAJOR` discrepancies, surface the proposed edit to the user before applying it via the `Edit` tool.
 
 ```

@@ -12,6 +12,7 @@ import json
 import re
 import sys
 import time
+import unicodedata
 import urllib.parse
 import urllib.request
 from html.parser import HTMLParser
@@ -57,6 +58,48 @@ def strip_tex(s):
     return s
 
 
+AUTHOR_SURNAME = r"[^\W\d_]+(?:[-'’][^\W\d_]+)*"
+BIB_AUTHOR_RE = re.compile(
+    rf"(?P<first>[^\W\d_])\.\s*(?:[^\W\d_]\.\s*){{0,3}}(?P<surname>{AUTHOR_SURNAME})"
+)
+AUTHOR_SEPARATOR_RE = re.compile(r",\s*(?:(?:and|и)\s+)?|\s+(?:and|и|&)\s+", re.I)
+
+
+def author_key(first, surname):
+    return unicodedata.normalize("NFC", f"{first}.{surname}").casefold().replace("’", "'")
+
+
+def bib_author_keys(prefix):
+    """Recognize unambiguous initial-first lists; leave other formats unverified."""
+    prefix = prefix.replace("~", " ").strip()
+    prefix = prefix.removesuffix(r"\newblock").strip(" \t\r\n.,;")
+    parts = AUTHOR_SEPARATOR_RE.split(prefix)
+    matches = [BIB_AUTHOR_RE.fullmatch(part.strip()) for part in parts]
+    if not all(matches):
+        return None
+    return [author_key(m["first"], m["surname"]) for m in matches]
+
+
+def author_scripts(keys):
+    return {unicodedata.name(ch, "").split(" ", 1)[0] for key in keys for ch in key if ch.isalpha()}
+
+
+def ss_author_keys(authors):
+    keys = []
+    for author in authors or []:
+        parts = (author.get("name") or "").strip().split()
+        if (
+            len(parts) < 2
+            or not re.fullmatch(AUTHOR_SURNAME, parts[-1])
+            or not re.fullmatch(r"[^\W\d_]", parts[0][0])
+            or any(not re.fullmatch(r"[^\W\d_]\.", part) for part in parts[1:-1])
+            or "," in author["name"]
+        ):
+            return None
+        keys.append(author_key(parts[0][0], parts[-1]))
+    return keys or None
+
+
 def parse_fields(body):
     """Heuristically extract fields from a bibitem body."""
     out = {"raw": body, "stripped": strip_tex(body)}
@@ -67,6 +110,7 @@ def parse_fields(body):
         or re.search(r"\{\\em\s+([^{}]+)\}", body)
     )
     out["title"] = m.group(1).strip() if m else ""
+    out["author_keys"] = bib_author_keys(body[:m.start()]) if m else None
     # volume — first \textbf{NUMBER}
     m = re.search(r"\\textbf\{(\d+)\}", body)
     out["volume"] = m.group(1) if m else ""
@@ -202,35 +246,90 @@ def mathnet_fetch(slug):
 SKIP_KEYS = ("Sage20",)  # software/preprint hints; expand as needed
 
 
-def compare(parsed, ss_hits, ss_kind, mn_hits):
-    """Build a compact status report."""
-    notes = []
-    status = "OK"
+def comparable_text(value):
+    return " ".join(
+        re.findall(r"[^\W_]+", unicodedata.normalize("NFC", strip_tex(value)).casefold())
+    )
 
+
+def compare(parsed, ss_hits, ss_kind, mn_hits):
+    """Report comparison results separately from search hits."""
     if not ss_hits and not mn_hits:
         return "MISS", ["no source matched; verify manually"]
+
+    notes, verified, unverified = [], [], []
+    status = "OK"
 
     if ss_hits:
         cand = ss_hits[0]
         ss_year = cand.get("year")
-        if parsed["year"] and ss_year and str(ss_year) != parsed["year"]:
-            status = "MAJOR"
-            notes.append(f"year: bib={parsed['year']} ss={ss_year}")
-        ss_title = (cand.get("title") or "").lower()
-        if parsed["title"] and ss_title:
-            shared = set(re.findall(r"[a-z]{4,}", strip_tex(parsed["title"]).lower()))
-            ss_words = set(re.findall(r"[a-z]{4,}", ss_title))
-            if shared and ss_words and len(shared & ss_words) < min(2, len(shared)):
-                status = "MAJOR" if status == "OK" else status
+        if parsed["year"] and ss_year:
+            if str(ss_year) == parsed["year"]:
+                verified.append("year")
+            else:
+                status = "MAJOR"
+                notes.append(f"year: bib={parsed['year']} ss={ss_year}")
+        else:
+            unverified.append("year")
+
+        bib_label = " ".join(unicodedata.normalize("NFC", parsed["title"]).split())
+        ss_label = " ".join(unicodedata.normalize("NFC", cand.get("title") or "").split())
+        if bib_label and bib_label == ss_label:
+            verified.append("title")
+        else:
+            unverified.append("title")
+            bib_title = comparable_text(bib_label)
+            ss_title = comparable_text(ss_label)
+            bib_words = set(re.findall(r"\b[a-z]{4,}\b", bib_title))
+            ss_words = set(re.findall(r"\b[a-z]{4,}\b", ss_title))
+            if bib_words and ss_words and len(bib_words & ss_words) < min(2, len(bib_words)):
+                status = "MAJOR"
                 notes.append(f"title: bib≈\"{parsed['title'][:60]}\" ss≈\"{cand.get('title','')[:60]}\"")
+
+        bib_authors = parsed.get("author_keys")
+        ss_authors = ss_author_keys(cand.get("authors"))
+        if bib_authors and ss_authors and author_scripts(bib_authors) == author_scripts(ss_authors):
+            if bib_authors == ss_authors:
+                verified.append("author first initials/surnames/order")
+            else:
+                status = "MAJOR"
+                notes.append(
+                    "authors differ (first initials/surnames/order): "
+                    f"bib={', '.join(bib_authors)}; ss={', '.join(ss_authors)}"
+                )
+        else:
+            unverified.append("authors")
+
         ss_doi = (cand.get("externalIds") or {}).get("DOI")
-        if ss_doi and not parsed["doi"]:
+        if parsed["doi"] and ss_doi:
+            if parsed["doi"].casefold() == ss_doi.casefold():
+                verified.append("DOI")
+            else:
+                status = "MAJOR"
+                notes.append(f"DOI: bib={parsed['doi']} ss={ss_doi}")
+        elif ss_doi:
             notes.append(f"missing DOI: {ss_doi}")
-            status = "MINOR" if status == "OK" else status
+            if status == "OK":
+                status = "MINOR"
+        elif parsed["doi"]:
+            unverified.append("DOI")
+    else:
+        unverified.extend(["title", "year", "authors"])
+        if parsed["doi"]:
+            unverified.append("DOI")
 
+    # This helper does not extract a comparable venue or look up a page range.
+    # A MathNet search hit is a lead, not a parsed source record.
+    unverified.append("venue")
+    unverified.extend(field for field in ("volume", "issue", "pages") if parsed.get(field))
     if mn_hits:
-        notes.append(f"mathnet hit(s): {', '.join(mn_hits)}")
-
+        notes.append(f"MathNet candidates (record metadata not checked): {', '.join(mn_hits)}")
+    if verified:
+        notes.append(f"verified (Semantic Scholar): {', '.join(verified)}")
+    if unverified:
+        notes.append(f"not verified: {', '.join(unverified)}")
+    if status == "OK" and unverified:
+        status = "PARTIAL"
     return status, notes
 
 
