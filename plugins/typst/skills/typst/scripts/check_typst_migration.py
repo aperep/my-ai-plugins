@@ -4,20 +4,20 @@ import sys
 from pathlib import Path
 
 LATEX_PATTERNS = {
-    r"\\\\usepackage": "LaTeX package import is not valid in Typst",
-    r"\\\\documentclass": "LaTeX documentclass is not valid in Typst",
-    r"\\\\begin\{": "LaTeX environments should be migrated to Typst constructs",
-    r"\\\\end\{": "LaTeX environments should be migrated to Typst constructs",
-    r"\\\\cite\{": "Use Typst citations (e.g., @key)",
-    r"\\\\ref\{": "Use Typst references (e.g., @label)",
-    r"\\\\label\{": "Use Typst labels (<label>)",
-    r"\\\\section\{": "Use Typst headings (=, ==, ===)",
+    r"\\usepackage": "LaTeX package import is not valid in Typst",
+    r"\\documentclass": "LaTeX documentclass is not valid in Typst",
+    r"\\begin\{": "LaTeX environments should be migrated to Typst constructs",
+    r"\\end\{": "LaTeX environments should be migrated to Typst constructs",
+    r"\\cite\{": "Use Typst citations (e.g., @key)",
+    r"\\ref\{": "Use Typst references (e.g., @label)",
+    r"\\label\{": "Use Typst labels (<label>)",
+    r"\\section\{": "Use Typst headings (=, ==, ===)",
 }
 
 WARN_PATTERNS = {
-    r"\\\\frac\{": "Consider Typst-native math forms (a / b or frac(a,b))",
-    r"\\\\textbf\{": "Consider Typst emphasis syntax (*text*)",
-    r"\\\\emph\{": "Consider Typst emphasis syntax (_text_)",
+    r"\\frac\{": "Consider Typst-native math forms (a / b or frac(a,b))",
+    r"\\textbf\{": "Consider Typst emphasis syntax (*text*)",
+    r"\\emph\{": "Consider Typst emphasis syntax (_text_)",
 }
 
 
