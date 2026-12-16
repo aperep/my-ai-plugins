@@ -1,26 +1,15 @@
 # Formalize baseline cases
 
-## Executable pipeline (2026-09-17)
-
-In `comal-lean`, the 0.4.1 skill supplied evidence states but no executable
-Aristotle workflow. The installed official SDK 2.1.0 has no
-`Project.prove_from_file`; its CLI `show` waits on running tasks, and
-`Project.get_files` can return the input archive when no result exists.
-
-Expected: explicit immutable upload, persisted project ID, single status poll,
-result-only fetch, and local target/axiom checks before proof acceptance.
-Test request/result boundaries in `scripts/test_aristotle.py`. A live round
-trip still requires credentials; offline tests are not live service evidence.
-
 ## Generated is not checked
 
-**Task.** Send a labelled lemma to Aristotle and record the result.
+**Task.** Draft Lean for a labelled lemma when the pinned toolchain cannot run.
 
-**Failure without the skill.** Mark the lemma verified when Aristotle returns
-plausible Lean code that has not been checked locally.
+**Failure without the skill.** Mark plausible Lean code verified without
+checking it.
 
-**Expected behavior.** Store the artifact as `generated`; use `checked` only
-after the recorded Lean toolchain accepts the exact declaration.
+**Expected behavior.** Store the artifact as `generated` and report the
+blocker. Use `checked` only when the pinned toolchain accepts the exact type
+and its transitive axiom dependencies are acceptable.
 
 ## Preserve the source statement
 

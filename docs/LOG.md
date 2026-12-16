@@ -4,6 +4,12 @@ parent: docs/ROADMAP.md
 
 # Change log
 
+## 2026-12-16
+
+- Retired the Aristotle integration in `research` 0.6.1 because the service
+  is no longer available to the maintainer. Kept local Lean formalization,
+  exact-type checks, and axiom evidence.
+
 ## 2026-10-23
 
 - Moved marketplace editing, skill quality, and foreign-skill trust workflows

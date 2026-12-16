@@ -4,8 +4,10 @@
 
 - “Use `$formalize` on `dJ2z`.”
 - “Formalize this lemma in Lean and compile it.”
-- “Ask Aristotle for a proof, then verify the returned Lean.”
-- “Set up a Lean formalization pipeline for this paper using Aristotle.”
+- “Use the pinned Lean project to check whether this file proves the exact
+  statement without new axioms.”
+- “Record the generated Lean draft; the local toolchain is unavailable.”
+  (Preserve `generated`; do not claim a check.)
 
 ## Must not load implicitly
 

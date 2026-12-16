@@ -53,11 +53,8 @@ Codex.
 | [`formalize`](plugins/research/skills/formalize/SKILL.md) | Когда формализуете выбранное утверждение или проверяете доказательство в Lean | Готовит Lean-код, запускает проверку, фиксирует toolchain и отделяет сгенерированное от проверенного |
 
 Встроено: LaTeX-пакет `interlinear.sty`, схема аннотаций и режимы отображения.
-`formalize` использует локальный Lean; Aristotle подключается только по явному
-выбору, через закреплённый `aristotlelib`, и получает только явно выбранные
-файлы.
-Для Aristotle нужны `uv`, Python ≥3.12 и переменная окружения
-`ARISTOTLE_API_KEY`; для локальной проверки — Lean с зависимостями проекта.
+`formalize` использует локальный Lean и закреплённые зависимости проекта.
+Он сверяет точный тип утверждения и проверяет, от каких аксиом зависит доказательство.
 
 ### `math-writing`
 
@@ -218,10 +215,8 @@ formalisation.
 | [`formalize`](plugins/research/skills/formalize/SKILL.md) | When formalising a selected statement or checking a proof in Lean | Prepares Lean code, runs checks, records the toolchain, and distinguishes generated code from checked proofs |
 
 Bundled mechanisms: the `interlinear.sty` LaTeX package, annotation schema, and
-rendering modes. `formalize` uses local Lean; Aristotle is opt-in, uses a pinned
-`aristotlelib`, and receives only explicitly selected files.
-Aristotle requires `uv`, Python ≥3.12, and the `ARISTOTLE_API_KEY` environment
-variable; local checking requires Lean and the project's dependencies.
+rendering modes. `formalize` uses local Lean and the project's pinned
+dependencies, checking the exact statement type and its axiom dependencies.
 
 ### `math-writing`
 

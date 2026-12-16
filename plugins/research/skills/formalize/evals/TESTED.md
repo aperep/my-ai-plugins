@@ -27,12 +27,8 @@ Implemented and checked in the Codex GPT-6 session on `comal-lean`:
   existing unversioned-manifest warnings. Codex installed 0.5.0 from the local
   marketplace. Its changed runtime files are checked directly below the cache.
 
-Run the offline tests with:
-
-```sh
-uv run --with aristotlelib==2.1.0 python -m unittest discover \
-  -s plugins/research/skills/formalize/scripts -p 'test_*.py'
-```
+These historical remote-workflow tests were retired with the integration
+in research 0.6.1.
 
 Limits: no API key was available, so no live submission or returned proof was
 checked. Fresh-context model routing was not rerun; the prior routing evidence

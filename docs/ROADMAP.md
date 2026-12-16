@@ -47,8 +47,8 @@ The sentence-level research workflow has three stable skill names:
   requested and records evidence without silently rewriting the source claim.
 
 `reason` may identify a formalization target, but it does not invoke Lean or
-claim formal verification. `formalize` may use Aristotle when that service is
-available; the skill must still work with a local Lean toolchain alone.
+claim formal verification. `formalize` uses the project's local Lean
+toolchain and pinned dependencies.
 
 ### Active work
 
@@ -74,12 +74,12 @@ claim and completes its example track.
 
 #### `formalize`
 
-Priority: high. Routing and generated-versus-checked behavior pass. Test a
-small local Lean declaration and an Aristotle round trip when those tools are
-available.
+Priority: high. Recheck routing and the generated-versus-checked distinction
+for the local-only workflow. Test a small Lean declaration against a separately
+stated type and inspect its axiom dependencies.
 
-Done when a local Lean fixture compiles, an Aristotle result is checked, and
-ordinary proof discussion still routes elsewhere.
+Done when the local fixture passes these checks, an unverified declaration is
+not marked checked, and ordinary proof discussion still routes elsewhere.
 
 ## `math-writing`
 

@@ -43,5 +43,5 @@ comments. Update the existing ID/type record rather than adding a duplicate.
 Preserve IDs and the source claim; propose stronger hypotheses or corrections
 separately.
 
-Never set Lean status. For an explicit Lean or Aristotle request, hand the
+Never set Lean status. For an explicit request to formalize or check in Lean, hand the
 exact claim, assumptions, and gap to `formalize`.

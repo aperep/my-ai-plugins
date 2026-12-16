@@ -1,10 +1,9 @@
 ---
 name: formalize
 description: >
-  Formalize or verify a selected statement in Lean, optionally using Aristotle
-  to propose code. Use only for an explicit request for formalization, Lean,
-  Aristotle, or machine-checked proof. Not for informal explanation, examples,
-  or gap analysis.
+  Formalize or verify a selected statement in the project's local Lean toolchain.
+  Use only for an explicit request for Lean, formalization, or machine-checked
+  proof. Not for informal explanation, examples, or gap analysis.
 ---
 
 # Formalize a selected claim
@@ -23,20 +22,30 @@ Keep generated artifacts outside the source document:
 
 - Lean source with a stable declaration name;
 - the exact Lean version or pinned project revision;
-- checker output or a concise failure log;
-- any Aristotle request and result needed to reproduce the attempt.
+- checker output or a concise failure log.
 
-## Tool boundary
+## Local Lean verification
 
-Prefer the project's Lean toolchain. Use Aristotle only when the user or
-project selects it. Its output remains `generated` until Lean accepts the
-recorded declaration without `sorry` or an equivalent placeholder.
+Use the project's pinned Lean toolchain and dependencies. Prepare the Lean
+declaration locally. If the toolchain is unavailable, preserve the draft as
+`generated` and report the blocker; do not mark it `checked`.
 
-When Aristotle is selected, read [the round-trip workflow](references/aristotle.md).
-It supplies a pinned SDK helper for explicit input snapshots, resumable jobs,
-result retrieval, and local acceptance. A missing API key blocks the live job,
-not local scaffolding or Lean checking. Never infer proof acceptance from a
-successful build alone: check the target's original type and transitive axioms.
+1. Review the candidate's imports, definitions, and statement. Keep the
+   trusted project's Lake files and toolchain. Inspect unfamiliar executable
+   Lean metaprogramming before compiling.
+2. In a separate contract file, state the intended type independently and
+   prove it using the candidate declaration. Add `#print axioms` for the
+   candidate (and the contract) to check transitive assumptions.
+3. Run `lake build` and
+   `lake env lean -DwarningAsError=true Contract.lean`. A successful build
+   alone is not enough. Reject `sorryAx` and newly introduced axioms; Lean's
+   usual `propext`, `Classical.choice`, and `Quot.sound` are acceptable.
+   Report any other trust dependency rather than claiming an unconditional
+   proof.
+4. Preserve the checker output, including axiom output, and record the
+   declaration, source location, pinned versions, and checked-file hashes.
+   A Lean check establishes the formal statement; reviewing how it represents
+   the paper remains a separate mathematical task.
 
 ## Result states
 
