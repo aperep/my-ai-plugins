@@ -43,6 +43,10 @@ Before pushing, perform at least one local install. Install additional changed
 plugins when their Codex-specific shape or source layout differs; parsing the
 catalog alone does not prove that sources resolve.
 
+For Codex hooks in packages with an Agent Plugins 1.0 root manifest, declare
+`extensions.com.openai.hooks` in that manifest. Check `/hooks` in a fresh session
+and verify the hook's effect. A successful install only verifies packaging.
+
 Agent Plugins 1.0 discovers skills only from immediate children of `skills/`
 and does not define marketplaces or plugin dependencies. Keep portable
 packages self-contained or document them as unavailable.
