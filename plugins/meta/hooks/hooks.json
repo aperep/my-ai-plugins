@@ -1,5 +1,5 @@
 {
-  "description": "Guide and inventory project documentation.",
+  "description": "Load working principles and guide project documentation.",
   "hooks": {
     "SessionStart": [
       {

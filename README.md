@@ -165,8 +165,10 @@ Typst-каркас содержит все обозначения из LaTeX, р
 Встроено: Python-проверка карты документов и eval-файлы. Правила `AGENTS.md` и
 `guard=human-revised` в `.gitattributes` задают границу человеческой проверки:
 это учёт ревизий, а не запрет на редактирование и не hook.
-Один Python session-start hook добавляет правила карты и ограниченный индекс
-документации текущего репозитория.
+При настройке `meta` загрузите [принципы работы](plugins/meta/PRINCIPLES.md)
+через хук `SessionStart`. В Codex он входит в плагин и также добавляет правила
+карты и ограниченный индекс документации. Если хук недоступен, скопируйте весь
+блок принципов в `AGENTS.md` рабочего репозитория.
 Для скриптов нужен Python 3. Codex запускает hooks только после того, как
 пользователь проверит их определения и разрешит выполнение.
 
@@ -334,8 +336,11 @@ structure on all repositories.
 Bundled mechanisms: a Python documentation-map checker and evaluation files.
 Rules in `AGENTS.md` and `guard=human-revised` in `.gitattributes` define the
 human-review boundary: revision tracking, not an editing lock or a hook.
-One Python session-start hook adds map conventions and a bounded index of the
-current repository's documentation.
+When setting up `meta`, load the [working principles](plugins/meta/PRINCIPLES.md)
+through a `SessionStart` hook. The bundled Codex hook also adds map conventions
+and a bounded index of the repository's documentation. If the hook is
+unavailable, copy the full principles block into the target repository's
+`AGENTS.md`.
 The scripts require Python 3. Codex runs hooks only after the user reviews
 and trusts their definitions.
 

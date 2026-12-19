@@ -1,6 +1,6 @@
 {
   "name": "meta",
-  "version": "0.6.1",
+  "version": "0.6.2",
   "description": "Project documentation, repository maintenance, and plugin feedback tests.",
   "author": {
     "name": "Alexander Perepechko",
@@ -9,6 +9,7 @@
   "repository": "https://github.com/aperep/my-ai-plugins",
   "keywords": ["documentation", "maintenance", "plugins", "feedback"],
   "skills": "./skills/",
+  "hooks": "./hooks/hooks.json",
   "interface": {
     "displayName": "Meta",
     "shortDescription": "Structure docs, run maintenance, and capture plugin feedback",

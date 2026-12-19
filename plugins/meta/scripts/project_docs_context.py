@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Expose bounded repository docs metadata to Codex at session start."""
+"""Load working principles and bounded repository docs context at session start."""
 
 from __future__ import annotations
 
@@ -215,9 +215,11 @@ def docs_metadata(cwd: Path) -> dict[str, object] | None:
     }
 
 
-def additional_context(cwd: Path) -> str | None:
-    """Render bounded metadata as explicitly untrusted repository data."""
+def additional_context(cwd: Path) -> str:
+    """Add bundled guidance and render metadata as untrusted repository data."""
+    principles = Path(__file__).resolve().parents[1] / "PRINCIPLES.md"
     guidance = (
+        principles.read_text(encoding="utf-8").rstrip() + "\n\n"
         "Meta doc-map convention: AGENTS.md is the root of a parent tree. "
         "Agent-facing repository documents opt in with a repository-relative parent "
         "field in leading YAML frontmatter; other Markdown is repository content. "
@@ -245,17 +247,14 @@ def additional_context(cwd: Path) -> str | None:
             return prefix + payload
         documents.pop()
         metadata["omitted"] += 1
-    return None
+    return guidance.rstrip()
 
 
-def hook_output(cwd: Path) -> dict[str, object] | None:
-    context = additional_context(cwd)
-    if context is None:
-        return None
+def hook_output(cwd: Path) -> dict[str, object]:
     return {
         "hookSpecificOutput": {
             "hookEventName": "SessionStart",
-            "additionalContext": context,
+            "additionalContext": additional_context(cwd),
         }
     }
 
@@ -280,9 +279,7 @@ def main() -> None:
         hook_input = {}
     cwd_value = hook_input.get("cwd")
     cwd = Path(cwd_value) if isinstance(cwd_value, str) else Path(os.getcwd())
-    output = hook_output(cwd)
-    if output is not None:
-        print(json.dumps(output, ensure_ascii=False))
+    print(json.dumps(hook_output(cwd), ensure_ascii=False))
 
 
 if __name__ == "__main__":

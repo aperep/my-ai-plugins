@@ -1,12 +1,30 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "meta",
-  "version": "0.6.1",
+  "version": "0.6.2",
   "description": "Project documentation, repository maintenance, and plugin feedback tests.",
   "author": {
     "name": "Alexander Perepechko",
     "url": "https://github.com/aperep"
   },
   "repository": "https://github.com/aperep/my-ai-plugins",
-  "keywords": ["documentation", "maintenance", "plugins", "feedback"]
+  "keywords": ["documentation", "maintenance", "plugins", "feedback"],
+  "extensions": {
+    "com.openai": {
+      "hooks": "./hooks/hooks.json",
+      "interface": {
+        "displayName": "Meta",
+        "shortDescription": "Structure docs, run maintenance, and capture plugin feedback",
+        "longDescription": "Project documentation trees, repository maintenance, and user corrections captured as tests for plugin owners.",
+        "developerName": "Alexander Perepechko",
+        "category": "Developer Tools",
+        "capabilities": ["Read", "Write"],
+        "defaultPrompt": [
+          "Check or migrate this repository's documentation tree.",
+          "Run this repository's documented maintenance checks.",
+          "Turn this plugin correction into a test for its owner."
+        ]
+      }
+    }
+  }
 }

@@ -11,6 +11,7 @@ import project_docs_context as docs_context
 
 
 SCRIPT = Path(__file__).with_name("project_docs_context.py")
+PRINCIPLES = SCRIPT.parents[1] / "PRINCIPLES.md"
 
 
 class ProjectDocsContextTests(unittest.TestCase):
@@ -27,9 +28,12 @@ class ProjectDocsContextTests(unittest.TestCase):
         return path
 
     def test_no_docs_still_produces_repository_doc_guidance(self):
+        (self.root / "PRINCIPLES.md").write_text("Local replacement", encoding="utf-8")
         output = docs_context.hook_output(self.root)
 
         context = output["hookSpecificOutput"]["additionalContext"]
+        self.assertTrue(context.startswith(PRINCIPLES.read_text(encoding="utf-8")))
+        self.assertNotIn("Local replacement", context)
         self.assertIn("AGENTS.md is the root", context)
         self.assertIn(
             "Put repository changes proposed during other work in docs/INBOX.md",
@@ -83,6 +87,7 @@ class ProjectDocsContextTests(unittest.TestCase):
         context = docs_context.additional_context(self.root)
         payload = json.loads(context.rsplit("\n", 1)[1])
 
+        self.assertTrue(context.startswith(PRINCIPLES.read_text(encoding="utf-8")))
         self.assertLessEqual(len(context), docs_context.MAX_CONTEXT_CHARS)
         self.assertGreaterEqual(payload["omitted"], 3)
         self.assertTrue(
