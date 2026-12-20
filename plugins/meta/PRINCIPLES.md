@@ -4,3 +4,4 @@
 - Keep the overall structure of the project in mind as you work.
 - Preserve modularity. Keep related responsibilities together and module boundaries clear.
 - Go meta when useful.
+- Be transparent to user.
