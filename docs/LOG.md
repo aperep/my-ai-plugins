@@ -4,6 +4,13 @@ parent: docs/ROADMAP.md
 
 # Change log
 
+## 2026-12-28
+
+- Clarified Typst math attachment binding in 0.2.5: separate arguments
+  from alphabetic scripts when intended, retain numeric and intentional
+  grouping controls. Added a compilable seven-case regression fixture;
+  the LaTeX-pattern scanner does not treat valid Typst math as an error.
+
 ## 2026-12-16
 
 - Reduced `knowledge` to six routed skills in 0.6.0. Shared storage-boundary

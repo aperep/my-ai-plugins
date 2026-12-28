@@ -28,6 +28,10 @@ class TypstMigrationTests(unittest.TestCase):
     def test_native_typst_is_clean(self):
         self.assertEqual(scan("= Introduction\n*Term* and $a / b$"), ([], []))
 
+    def test_math_attachment_fixture_has_no_latex_residue(self):
+        fixture = SCRIPT.parent.parent / "evals" / "math-attachments.typ"
+        self.assertEqual(scan(fixture.read_text(encoding="utf-8")), ([], []))
+
     def test_cli_distinguishes_errors_warnings_and_clean_input(self):
         cases = (
             (r"\section{Introduction}", 1, "Found 1 error(s), 0 warning(s)."),
