@@ -164,10 +164,10 @@ When the user asks to verify the bibliography:
 4. Apply edits only after the user confirms.
 5. Re-run the script to verify all issues are resolved.
 
-When verifying a single new bibitem mid-edit, pass it as a one-shot via stdin:
+To verify a single new bibitem, save it in `sample.tex` and pass that file to the checker:
 
 ```bash
-echo '\bibitem{Test} ...' | python3 /absolute/path/to/bibliography-check/scripts/check_bibitems.py -
+python3 /absolute/path/to/bibliography-check/scripts/check_bibitems.py sample.tex
 ```
 
 ## Calibration notes
